@@ -74,9 +74,11 @@ internal class DefaultRedirectCoordinator(
             }
         }
 
-        val intent = ForegroundActivity.createIntent(context)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
+        context.startActivity(
+            ForegroundActivity.createIntent(context).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+        )
 
         return suspendCancellableCoroutine { continuation ->
             continuation.invokeOnCancellation { reset() }
