@@ -16,6 +16,7 @@
 package com.okta.webauthenticationui
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.annotation.VisibleForTesting
@@ -73,7 +74,9 @@ internal class DefaultRedirectCoordinator(
             }
         }
 
-        context.startActivity(ForegroundActivity.createIntent(context))
+        val intent = ForegroundActivity.createIntent(context)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
 
         return suspendCancellableCoroutine { continuation ->
             continuation.invokeOnCancellation { reset() }
